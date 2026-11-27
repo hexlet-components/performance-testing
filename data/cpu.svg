@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 320" role="img" aria-labelledby="title desc">
+  <title id="title">Средняя загрузка процессора сервера по минутам</title>
+  <desc id="desc">Учебные данные. CPU за четыре последовательные минуты в запуске A: 30, 42, 85, 91%. В запуске B: 26, 40, 44, 46%. Первая минута — разгон.</desc>
+  <rect width="650" height="320" fill="white"/>
+  <g font-family="sans-serif" fill="#24333c">
+    <text x="16" y="26" font-size="18">Средняя загрузка CPU сервера, %</text>
+    <path d="M64 60H610 M64 150H610 M64 240H610" stroke="#bbc4c6"/>
+    <g text-anchor="end"><text x="52" y="65">100</text><text x="52" y="155">50</text><text x="52" y="245">0</text></g>
+    <g fill="#246754"><rect x="100" y="186" width="34" height="54"/><rect x="236" y="164.4" width="34" height="75.6"/><rect x="372" y="87" width="34" height="153"/><rect x="508" y="76.2" width="34" height="163.8"/></g>
+    <g fill="#7363a1"><rect x="140" y="193.2" width="34" height="46.8"/><rect x="276" y="168" width="34" height="72"/><rect x="412" y="160.8" width="34" height="79.2"/><rect x="548" y="157.2" width="34" height="82.8"/></g>
+    <g text-anchor="middle"><text x="137" y="266">0–60 с</text><text x="273" y="266">60–120 с</text><text x="409" y="266">120–180 с</text><text x="545" y="266">180–240 с</text></g>
+    <text x="16" y="302">0–60 с — разгон</text>
+    <rect x="273" y="289" width="16" height="16" fill="#246754"/><text x="298" y="302">Запуск A</text>
+    <rect x="411" y="289" width="16" height="16" fill="#7363a1"/><text x="436" y="302">Запуск B</text>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог магазина</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; padding: 2rem 1rem; max-width: 44rem; color: #1e293b; background: #faf8f3; font: 1.15rem/1.5 system-ui, sans-serif; }
+    h1 { margin: 0 0 1rem; font: bold 2.6rem Georgia, serif; }
+    #banner.visible { padding: 1rem; margin-bottom: 1rem; background: #e1efd9; font: bold clamp(2rem, 7vw, 4rem) Georgia, serif; }
+    button { border: 1px solid #31453a; background: white; color: #1e3028; padding: 0.55rem 1rem; font: inherit; cursor: pointer; }
+    button[aria-pressed="true"] { background: #31453a; color: white; }
+    li { padding: 0.6rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Каталог</h1>
+    <div id="banner"></div>
+    <button type="button" data-query="book" aria-pressed="false">Книги</button>
+    <button type="button" data-query="lamp" aria-pressed="false">Свет</button>
+    <ul id="items" aria-live="polite"><li>Атлас</li><li>Лампа</li></ul>
+  </main>
+  <script>
+    const before = location.pathname === "/before/";
+    function showBanner() {
+      const banner = document.querySelector("#banner");
+      banner.textContent = "Распродажа";
+      banner.classList.add("visible");
+    }
+    if (before) setTimeout(showBanner, 1500);
+    else showBanner();
+
+    const buttons = document.querySelectorAll("button");
+    let latestRequest = 0;
+    for (const button of buttons) {
+      button.addEventListener("click", async () => {
+        const request = ++latestRequest;
+        if (before) {
+          // Имитируем работу старого обработчика в основном потоке браузера.
+          const end = performance.now() + 350;
+          while (performance.now() < end) {}
+        }
+        for (const other of buttons) {
+          other.setAttribute("aria-pressed", String(other === button));
+        }
+        const response = await fetch("/api/search?q=" + button.dataset.query);
+        const { items } = await response.json();
+        if (request === latestRequest) {
+          document.querySelector("#items").replaceChildren(...items.map(item => {
+            const row = document.createElement("li");
+            row.textContent = item.name;
+            return row;
+          }));
+        }
+      });
+    }
+  </script>
+</body>
+</html>

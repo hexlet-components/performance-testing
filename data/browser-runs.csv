@@ -1,0 +1,7 @@
+version,run,lcp_ms,cls,click_ms,search_ms
+before,1,1564,0.0238,368,3.6
+before,2,1548,0.0238,352,3.7
+before,3,1520,0.0238,352,3.5
+after,1,60,0,16,2.2
+after,2,56,0,,6.9
+after,3,28,0,16,2.6

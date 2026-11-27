@@ -1,0 +1,4 @@
+*.jtl
+jmeter.log
+report/
+__pycache__/
